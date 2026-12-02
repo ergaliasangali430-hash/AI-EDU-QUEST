@@ -1,84 +1,244 @@
-#AI Edu Quest
+<div align="center">
+  <img src="assets/logo.png" alt="AI EDU QUEST логотипі" width="720" />
+  <h1>AI EDU QUEST</h1>
+  <p><strong>Білімді ойын арқылы меңгер. Жасанды интеллектпен дамы.</strong></p>
+  <p>AI · EDUCATION · GAMIFICATION · ANALYTICS</p>
+  <img src="https://img.shields.io/badge/EdTech-AI%20Quest-7C3AED?style=for-the-badge" alt="EdTech" />
+  <img src="https://img.shields.io/badge/Scope-MVP-6366F1?style=for-the-badge" alt="MVP scope" />
+  <img src="https://img.shields.io/badge/Language-KK%20%7C%20RU-0891B2?style=for-the-badge" alt="Languages" />
+  <br />
+  <img src="https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js" />
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white" alt="Supabase" />
+  <img src="https://img.shields.io/badge/Gemini_API-8E75B2?style=flat-square&logo=googlegemini&logoColor=white" alt="Gemini API" />
+  <img src="https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white" alt="Vercel" />
+  <p><a href="#about">Жоба туралы</a> · <a href="#features">Мүмкіндіктер</a> · <a href="#stack">Технологиялар</a> · <a href="#architecture">Архитектура</a> · <a href="#mvp">MVP</a> · <a href="#setup">Іске қосу</a></p>
+</div>
 
-**Жасанды интеллект көмегімен информатиканы ойын арқылы оқыту платформасы** — веб-платформа для 5–11 классов и учителей информатики, сделанная по техническому заданию «AI EDU QUEST.docx».
+---
 
-Стек (ТЗ §23): **Next.js 16 · TypeScript · Tailwind CSS 4 · Supabase (Auth + PostgreSQL) · Gemini API · Vercel**.
-Язык интерфейса: казахский (основной) и русский (переключатель ҚАЗ / РУС).
+<a id="about"></a>
+## 🌌 Жоба туралы
 
-## Быстрый старт
+**AI EDU QUEST** — жасанды интеллект, геймификация және педагогикалық технологияларды біріктіретін информатиканы оқытуға арналған веб-платформа. Жоба 5–11 сынып оқушылары мен информатика мұғалімдеріне бағытталған. Негізгі тіл — қазақ тілі, қосымша тіл — орыс тілі.
 
-```powershell
-cd ai-edu-quest
+> AI + БІЛІМ + ОЙЫН + ПЕДАГОГИКА = AI EDU QUEST
+
+### 🎯 Мақсаты
+
+Информатиканы оқытуды қызықты, интерактивті және жекелендірілген форматқа көшіру. Оқушылардың оқу мотивациясын арттыру, мұғалімдердің тапсырма дайындауын жеңілдету және оқу нәтижелерін деректер арқылы бақылау.
+
+| Мәселе | Ұсынылатын шешім |
+| --- | --- |
+| Дәстүрлі тапсырмаларға қызығушылықтың төмендеуі | Quest, Level, XP және жетістіктер |
+| Тақырыпты түсінудегі қиындықтар | AI Edu Assistant және қадамдық бағыт |
+| Тапсырма дайындауға кететін уақыт | AI Task Generator |
+| Әлсіз тақырыптарды анықтау қиындығы | Статистика және AI аналитика |
+
+<a id="features"></a>
+## ✨ Негізгі мүмкіндіктер
+
+| 🎮 GAME | 🤖 AI | 📊 ANALYTICS |
+| --- | --- | --- |
+| Quest картасы, деңгейлер, XP, Badge, рейтинг | Жеке түсіндірме, Hint, тапсырма генерациясы | Жеке прогресс, сынып статистикасы, әлсіз тақырыптарды анықтау |
+
+### 🎓 Оқушы кабинеті
+
+- Сыныпқа сәйкес тақырыптар мен Quest таңдау.
+- Интерактивті тапсырмаларды орындау, келесі деңгейді ашу.
+- XP жинау, жетістіктер алу, рейтингке қатысу.
+- AI ассистенттен көмек алу және жеке прогресті бақылау.
+
+### 👨‍🏫 Мұғалім кабинеті
+
+- Сынып құру, оқушыларды және Quest-терді басқару.
+- AI көмегімен тапсырма генерациялау, өңдеу, қайта генерациялау, сақтау және жариялау.
+- Оқушы нәтижелерін, белсенділігін, қателерін және орындау уақытын талдау.
+- AI ұсыныстарын алу; қажет болғанда рейтингті өшіру.
+
+### 📚 Оқу контенті
+
+| Сынып | Тақырыптардың мысалдары |
+| --- | --- |
+| 5 | Ақпарат, компьютер құрылғылары, қауіпсіздік, файлдар мен бумалар, интернет |
+| 6 | Компьютер құрылымы, операциялық жүйе, файлдық жүйе, интернет, қауіпсіздік, алгоритмдер, логика |
+| 7 | Ақпараттық процестер, алгоритмдер, блок-схема, Python, айнымалылар, шарттар, циклдер |
+| 8–9 | Python, интернет технологиялары, киберқауіпсіздік, деректер, бағдарламалау, AI негіздері |
+| 10–11 | Python, алгоритмдер, деректер құрылымы, ақпараттық қауіпсіздік, AI, машиналық оқыту негіздері |
+
+Тақырыптар ҚР информатика пәнінің оқу бағдарламасына сәйкестендіріліп толықтырылады.
+
+## 🕹️ Quest және XP жүйесі
+
+```mermaid
+flowchart LR
+ A[Variables] --> B[Input / Output] --> C[If / Else] --> D[Loops] --> E[Boss Level]
+ classDef quest fill:#4338ca,color:#fff,stroke:#818cf8
+ classDef boss fill:#7c3aed,color:#fff,stroke:#c4b5fd
+ class A,B,C,D quest
+ class E boss
+```
+
+Әр деңгей аяқталғаннан кейін келесі деңгей ашылады.
+
+| Тапсырма | XP |
+| --- | ---: |
+| Жеңіл | +10 |
+| Орташа | +15 |
+| Күрделі | +20 |
+| Boss Level | +50 |
+
+**Beginner → Explorer → Programmer → Expert → AI Master**
+
+Жетістіктер: 🏆 Quest Master · 🐍 Python Beginner · 🔐 Cyber Defender · 🧠 Logic Master · 🔥 7 Day Streak.
+
+### Тапсырмалардың 8 түрі
+
+Тест · Сәйкестендіру · Drag & Drop · Кодты толықтыру · Код нәтижесін анықтау · Қатені табу · Логикалық тапсырма · Mini Game.
+
+## 🤖 Жасанды интеллект
+
+### AI Edu Assistant
+
+Gemini API негізіндегі көмекші тақырыпты және Python кодын түсіндіруге, қатенің себебін анықтауға, Hint және қосымша тапсырма ұсынуға арналған.
+
+**Педагогикалық қағида:** дайын жауапты бірден бермеу.
+
+`Түсіндірме → Hint → Мысал → Қосымша бағыт`
+
+### AI Task Generator
+
+Мұғалім сыныпты, тақырыпты, бөлімді, қиындықты, тапсырма түрін, санын және тілін таңдайды.
+
+```mermaid
+flowchart TD
+ A[Параметрлер] --> B[Gemini API] --> C[Тапсырмалар] --> D[Мұғалім тексереді]
+ D --> E[Сақтау] --> F[Оқушыларға жариялау]
+ D --> G[Өңдеу немесе қайта генерациялау] --> D
+```
+
+### AI Analytics
+
+Оқушылардың нәтижелерін талдау, қиындық туғызатын тақырыптарды анықтау және мұғалімге қосымша практикалық тапсырмалар бойынша ұсыныс беру.
+
+<a id="stack"></a>
+## 🛠️ Технологиялық стек
+
+| Қабат | Технология |
+| --- | --- |
+| Frontend | Next.js |
+| Бағдарламалау тілі | TypeScript |
+| UI | Tailwind CSS |
+| Backend | Supabase |
+| Database | PostgreSQL / Supabase |
+| Authentication | Supabase Auth (Email + пароль, Google) |
+| AI | Gemini API |
+| Deployment | Vercel |
+
+<a id="architecture"></a>
+## 🏗️ Жүйе архитектурасы
+
+Техникалық тапсырма негізіндегі концептуалдық схема:
+
+```mermaid
+flowchart TD
+ S[Оқушы] --> W[Next.js веб-платформасы]
+ T[Мұғалім] --> W
+ W --> A[Supabase Auth]
+ W --> Q[Quest және XP]
+ W --> M[Сынып және статистика]
+ W --> I[AI функциялары]
+ Q --> DB[(Supabase / PostgreSQL)]
+ M --> DB
+ I --> G[Gemini API]
+ classDef main fill:#4338ca,color:#fff,stroke:#818cf8
+ class W,I main
+```
+
+<details>
+<summary><strong>Деректер базасының жоспарланған 14 кестесі</strong></summary>
+
+| Санат | Кестелер |
+| --- | --- |
+| Пайдаланушылар | `users`, `students`, `teachers`, `classes` |
+| Оқу контенті | `topics`, `quests`, `levels`, `questions`, `answers` |
+| Нәтижелер | `submissions`, `student_progress` |
+| Жетістіктер | `achievements`, `student_achievements` |
+| AI | `ai_generations` |
+
+</details>
+
+## 🎨 UI / UX
+
+Modern EdTech + Game UI: мобильді құрылғыларға бейімделген интерфейс, Quest Map, Progress Bar, Avatar, анимациялар және мұғалімге арналған аналитикалық Dashboard.
+
+<details>
+<summary><strong>MVP үшін жоспарланған 15 экран</strong></summary>
+
+Landing Page · Login · Registration · Role Selection · Student Dashboard · Teacher Dashboard · Class / Grade Selection · Quest Map · Level / Task Page · AI Assistant · AI Task Generator · Statistics · Profile · Achievements · Leaderboard.
+
+</details>
+
+<a id="mvp"></a>
+## 🚀 MVP және даму бағыты
+
+Төмендегі тармақтар — техникалық тапсырмадағы жоспар, орындалған жұмыстар туралы есеп емес.
+
+| Демонстрациялық MVP | Толық платформа бағыты |
+| --- | --- |
+| 5, 6, 7-сыныптарға 3 тақырыптан | 5–11 сыныптардың оқу контентін толықтыру |
+| Толық Python Quest | Басқа тақырыптар бойынша Quest-тер |
+| Тіркелу, екі рөлдің кабинеті, Quest, тапсырмалар, XP | Оқу контентін кеңейту |
+| AI ассистент, AI генератор, статистика | Жекелендірілген оқыту мен аналитика |
+| Supabase және Gemini API интеграциясы | Толық оқу платформасы |
+
+### 🎬 Демо сценарийлері
+
+**Оқушы:** тіркелу → 7-сынып → Python → Quest → тапсырма → XP → AI көмекші.
+
+**Мұғалім:** тіркелу → 7А сыныбы → AI Task Generator → 10 тапсырма → тексеру → жариялау → статистика.
+
+<a id="setup"></a>
+## ⚙️ Іске қосу
+
+Төмендегі командалар — Next.js жобасына арналған үлгі. Нақты репозиторий, тәуелділіктер, скрипттер және конфигурация берілмегендіктен, іске қосу тексерілген жоқ.
+
+1. Репозиторийді компьютерге жүктеп, жоба бумасын ашыңыз.
+2. Node.js және npm орнатылғанын тексеріңіз.
+3. Егер репозиторийде npm конфигурациясы және `dev` скрипті болса:
+
+```bash
 npm install
 npm run dev
 ```
 
-Откройте http://localhost:3000.
+4. Supabase жобасын, деректер базасын, авторизацияны және Gemini API интеграциясын нақты кодтағы конфигурацияға сәйкес баптаңыз. Құпия API кілттерін GitHub-қа жарияламаңыз.
+5. Терминалда көрсетілген жергілікті мекенжайды браузерде ашыңыз. Vercel — ТЗ бойынша жоспарланған жариялау платформасы.
 
-Без ключей платформа работает в **демо-режиме**: данные хранятся в localStorage браузера, AI отвечает встроенным демо-движком. Демо-аккаунты (пароль `demo123`):
+## 📂 README файлдарының құрылымы
 
-| Роль | Email |
-|---|---|
-| Ученик (7 «А») | `student@demo.kz` |
-| Учитель | `teacher@demo.kz` |
-
-Код демо-класса для регистрации ученика: `7A2026` (или `6B2026`).
-
-## Подключение Supabase и Gemini
-
-1. Скопируйте `.env.example` → `.env.local` и заполните:
-   ```
-   NEXT_PUBLIC_SUPABASE_URL=https://xxxx.supabase.co
-   NEXT_PUBLIC_SUPABASE_ANON_KEY=...
-   GEMINI_API_KEY=...
-   GEMINI_MODEL=gemini-flash-latest
-   ```
-2. В Supabase → SQL Editor выполните [`supabase/schema.sql`](supabase/schema.sql) — создаёт таблицы из ТЗ §22 (`users, students, teachers, classes, topics, quests, levels, questions, answers, submissions, student_progress, achievements, student_achievements, ai_generations`), триггер создания профиля, RPC (`join_class`, `class_leaderboard`) и политики RLS.
-3. Для входа через Google: Supabase → Authentication → Providers → Google, а в Redirect URLs добавьте `http://localhost:3000/auth/callback` и адрес продакшена.
-4. Перезапустите `npm run dev`. Индикаторы в интерфейсе покажут «Supabase» и «Gemini API».
-
-Ключ Gemini используется только на сервере (route handlers `src/app/api/ai/*`), в браузер не попадает.
-
-## Деплой на Vercel
-
-Импортируйте папку `ai-edu-quest` в Vercel, добавьте те же переменные окружения — сборка `next build` без дополнительных настроек.
-
-## Что реализовано (соответствие ТЗ)
-
-| ТЗ | Где |
-|---|---|
-| §4 Регистрация/вход, выбор роли, Google | `/register` (Role Selection → форма), `/login`, `/auth/complete` |
-| §5–6 Классы 5–11 и темы | `/student/grade`, `/student/topics`, `src/content/quests.ts` |
-| §7 Quest-система, Boss Level | `/student/quest/[id]` (Quest Map), уровни открываются по очереди |
-| §8 8 типов заданий | `src/components/tasks.tsx`: тест, сопоставление, drag & drop, дополнить код, результат кода, найти ошибку, логика, mini game (двоичный код / сортировка) |
-| §9 XP и ранги | +10 / +15 / +20, Boss +50; Beginner → Explorer → Programmer → Expert → AI Master |
-| §10 Достижения | Quest Master, Python Beginner, Cyber Defender, Logic Master, 7 Day Streak и др. |
-| §11, §21 Кабинет и профиль ученика | `/student/*` |
-| §12 AI-ассистент (без готового ответа: Объяснение → Hint → Пример → Направление) | `/student/assistant`, панель помощи на странице задания |
-| §13–14, §29 AI-генератор заданий (сохранить, изменить, перегенерировать, удалить, опубликовать) | `/teacher/generator`, `/teacher/tasks` |
-| §15–18 Кабинет учителя, классы, статистика | `/teacher/*` |
-| §19 AI-аналитика | карточка «AI аналитика» на дашборде, в классе и статистике |
-| §20 Рейтинг (учитель может отключить) | `/student/leaderboard`, `/teacher/leaderboard` |
-| §30 MVP-контент | 5 кл. — 3 темы, 6 кл. — 3 темы, 7 кл. — 3 темы + полный Python Quest (5 уровней) |
-
-## Структура
-
-```
-src/
-  app/            страницы (App Router) и API (/api/ai/assistant|generate|analytics|status)
-  components/     UI, задания, AI-чат, графики, оболочки кабинетов
-  content/        учебный контент (квесты, уровни, вопросы)
-  lib/
-    backend/      единый интерфейс данных: supabase.ts (прод) и local.ts (демо)
-    ai/           Gemini, промпты, демо-AI
-    game.ts       XP, ранги, достижения, streak
-    analytics.ts  статистика класса
-supabase/schema.sql
+```text
+AI-EDU-QUEST/
+├── README.md
+└── assets/
+    └── logo.png
 ```
 
-## Примечания
+Бұл тек құжаттама жинағының құрылымы; қолданбаның нақты бастапқы код құрылымы берілмеген.
 
-- Учебный контент MVP написан на казахском языке; генератор умеет создавать задания на казахском и русском.
-- Демо-режим хранит пароли в localStorage — он предназначен только для показа. Для реальных пользователей подключите Supabase.
-- Темы 8–11 классов из ТЗ показаны как «скоро»; Python Quest доступен 7–11 классам.
-- Папка проекта лежит в OneDrive: синхронизация иногда блокирует файлы в `.next` (ошибка `EPERM ... rename`, пустая страница или HTTP 500). Помогает перезапуск `npm run dev`; надёжнее — приостановить синхронизацию OneDrive на время разработки или перенести проект в папку вне OneDrive (например, `C:\dev\ai-edu-quest`).
+## 👥 Команда
+
+AI EDU QUEST — студенттік EdTech стартап жобасы. Команда мүшелерінің аты-жөні мен рөлдері нақтыланғаннан кейін қосылады.
+
+## 📈 Күтілетін нәтиже
+
+Информатикаға қызығушылықты арттыру, жеке прогресті бақылау, мұғалімнің тапсырма дайындауын жеңілдету, білімді бағалау мен бақылауды цифрландыру.
+
+---
+
+<div align="center">
+  <strong>AI EDU QUEST</strong><br />
+  Learn · Play · Explore · Grow<br />
+  Қазақстан 🇰🇿 | EdTech & Artificial Intelligence
+</div>
