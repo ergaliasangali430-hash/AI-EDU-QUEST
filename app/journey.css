@@ -1,0 +1,25 @@
+.entry{background:#f3f0ff;min-height:100dvh}
+.entry>header{max-width:1150px;margin:0 auto;padding:8px 0}
+.entrylayout{display:grid;grid-template-columns:minmax(0,450px) minmax(0,1fr);gap:48px;align-items:center;max-width:1110px;margin:clamp(24px,7vh,78px) auto 24px}
+.entrylayout .loginpanel{margin:0;max-width:none;padding:clamp(20px,4vw,38px);border-radius:16px}
+.entrylayout h1{font-size:clamp(1.95rem,4vw,2.75rem);letter-spacing:-.035em}
+.entryscene{display:grid;place-items:center;border-radius:28px;background:#e5dcff;aspect-ratio:1.15}
+.entryscene img{width:92%;height:auto}
+.remembered{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:#eee6ff;border:1px solid #dcd0fc;border-radius:12px;padding:14px;margin-top:18px}
+.remembered small{display:block;margin-top:3px}
+.mission-path{margin:32px 0 14px}
+.mission-route ol{list-style:none;padding:0;margin:18px 0 24px;display:grid;gap:12px}
+.path-stop{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center}
+.path-stop:not(:last-child)::after{content:"";position:absolute;top:50%;height:calc(100% + 12px);left:21px;border-left:2px dashed #cbbce5}
+.path-pin{position:relative;z-index:1;display:grid;place-items:center;height:40px;width:40px;margin-left:2px;border-radius:50%;background:#efebf6;color:#665c7a;border:2px solid #f8f9fc;font-weight:750}
+.path-stop.ready .path-pin,.path-stop.started .path-pin{background:#7043da;color:#fff}
+.path-stop.passed .path-pin{background:#d8f0e5;color:#245d48}
+.path-mission{display:grid;grid-template-columns:94px minmax(0,1fr) auto;align-items:center;gap:14px;padding:11px 14px;border-radius:14px;background:white;border:1px solid #e3ddec}
+.path-stop.ready .path-mission,.path-stop.started .path-mission{background:#f6f1ff;border-color:#c8b1ff}
+.path-stop.locked .path-mission{background:#fbfafe}
+.path-mission img{width:94px;aspect-ratio:1.65;object-fit:cover;border-radius:9px}
+.path-label h3{margin:3px 0;font-size:1.06rem}
+.path-label p{font-size:.83rem;margin:4px 0 0}
+.path-passed{color:#245d48}
+@media(max-width:790px){.entrylayout{grid-template-columns:minmax(0,520px);justify-content:center}.entryscene{display:none}}
+@media(max-width:550px){.path-stop{grid-template-columns:34px minmax(0,1fr);gap:7px}.path-pin{width:33px;height:33px;margin:0}.path-stop:not(:last-child)::after{left:15px}.path-mission{grid-template-columns:56px minmax(0,1fr);gap:7px;padding:10px}.path-mission img{width:56px}.path-mission button{grid-column:2;justify-self:start}.path-label small{font-size:.76rem}}

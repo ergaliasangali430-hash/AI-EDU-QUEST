@@ -1,0 +1,15 @@
+"use client";
+import {useEffect,useState} from "react";
+import {Icon} from "./ui";
+type Props={L:(ru:string,kk:string)=>string; submit:(a:string,b:object)=>Promise<any>; next:()=>void; error:string};
+export function Register({L,submit,next,error}:Props){
+ const [mode,M]=useState("join"),[name,N]=useState(""),[className,C]=useState(""),[level,V]=useState(4),[code,D]=useState(""),[key,K]=useState(""),[busy,B]=useState(false);
+ useEffect(()=>{D(new URLSearchParams(location.search).get("join")||"")},[]);
+ if(key)return <div className="loginforms"><h2>{L("Сохрани личный ключ","Жеке кілтіңді сақта")}</h2><p>{L("С ним можно открыть этот же профиль на телефоне или другом компьютере. Не передавай ключ другим людям.","Осы кілтпен телефоннан немесе басқа компьютерден сол профильді ашуға болады. Кілтті басқа адамдарға берме.")}</p><label>{L("Личный ключ","Жеке кілт")}<input readOnly value={key} onFocus={e=>e.target.select()}/></label><div className="actions"><button className="secondary" onClick={()=>navigator.clipboard.writeText(key).catch(()=>{})}>{L("Скопировать ключ","Кілтті көшіру")}</button><button className="purple" onClick={next}>{L("Открыть дашборд","Бақылау тақтасын ашу")}</button></div></div>;
+ return <div className="loginforms"><div className="chips">{[["join","Я ученик","Мен оқушымын"],["register","Я учитель","Мен мұғаліммін"],["access","У меня есть профиль","Менде профиль бар"]].map(([v,a,b])=><button type="button" key={v} aria-pressed={mode===v} className={mode===v?"chip on":"chip"} onClick={()=>M(v)}>{L(a,b)}</button>)}</div>
+ <form onSubmit={async e=>{e.preventDefault();B(true);try{const r=await submit(mode,{name,className,level,code,key:code});if(r?.key)K(r.key);else if(r)next()}finally{B(false)}}}>
+ {mode!=="access"&&<><label>{L("Как к тебе обращаться?","Сені қалай атаймыз?")}<input required placeholder={L("Например, Ергали","Мысалы, Ерғали")} maxLength={40} value={name} onChange={e=>N(e.target.value)}/></label><small>{L("Достаточно имени или псевдонима.","Атың немесе бүркеншік атың жеткілікті.")}</small></>}
+ {mode==="register"?<><label>{L("Название класса","Сынып атауы")}<input required placeholder="4А" maxLength={30} value={className} onChange={e=>C(e.target.value)}/></label><label>{L("Год обучения","Оқу жылы")}<select value={level} onChange={e=>V(Number(e.target.value))}><option value={3}>{L("3 класс","3-сынып")}</option><option value={4}>{L("4 класс","4-сынып")}</option></select></label></>:<label>{mode==="access"?L("Личный ключ","Жеке кілт"):L("Код приглашения от учителя","Мұғалімнің шақыру коды")}<input required autoComplete="off" autoCapitalize="none" spellCheck={false} maxLength={mode==="access"?64:32} value={code} onChange={e=>D(e.target.value)}/></label>}
+ <button className="purple" disabled={busy}><Icon n={mode==="access"?"user":"school"}/>{mode==="access"?L("Войти","Кіру"):mode==="register"?L("Зарегистрироваться и создать класс","Тіркелу және сынып құру"):L("Зарегистрироваться и войти в класс","Тіркелу және сыныпқа қосылу")}</button></form>
+ {error&&<p className="error" role="alert">{error}</p>}</div>;
+}

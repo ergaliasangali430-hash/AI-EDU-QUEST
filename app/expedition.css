@@ -1,0 +1,127 @@
+/* Quest palette. Dark navigation, bright work surfaces, amber for the next step. */
+:root {
+  --quest-ink: #182746;
+  --quest-navy: #172544;
+  --quest-night: #202f58;
+  --quest-blue: #314cab;
+  --quest-paper: #f1f4fb;
+  --quest-line: #d9e1f0;
+  --quest-amber: #ffce62;
+  --quest-muted: #536381;
+  --quest-white: #fff;
+  color: var(--quest-ink);
+  background: var(--quest-paper);
+  accent-color: var(--quest-blue);
+}
+::selection { background: #ffe09a; color: var(--quest-ink); }
+h1, h2, h3, .brand { font-family: "Nunito", "Segoe UI", sans-serif; }
+h1 { font-size: clamp(2rem, 4vw, 3.45rem); font-weight: 800; letter-spacing: -.044em; }
+h2 { letter-spacing: -.025em; }
+.pagehead p, .path-label small, .path-label p { color: var(--quest-muted); }
+.eyebrow, .navlabel { text-transform: none; letter-spacing: .015em; }
+.eyebrow { color: var(--quest-blue); }
+.purple { background: var(--quest-blue); color: white; border: 1px solid transparent; box-shadow: 0 2px 0 #233983; }
+.purple:hover:not(:disabled) { background: #253d91; }
+.secondary { color: var(--quest-blue); background: #fff; border-color: #cdd8ec; }
+.secondary:hover:not(:disabled) { background: #eaf0fc; border-color: #9fafe0; }
+.textbtn, .loginpanel summary { color: var(--quest-blue); }
+.chip.on, .pick.selected, .langswitch .active { background: #e0e9ff; border-color: #9fb3ee; color: #253b88; }
+:where(button, a, input, select, textarea, summary):focus-visible { outline: 3px solid #527be7; outline-offset: 3px; }
+.panel, .metric, .listrow, .lessoncard, .gamepanel { border-color: var(--quest-line); }
+.metric strong, .tutorfoot .textbtn, .score { color: var(--quest-blue); }
+
+/* Navigation reads as the frame of the learning map. */
+.sidebar { background: var(--quest-navy); color: #f5f7ff; border-color: #293c65; }
+.sidebar .brand b { color: var(--quest-amber); }
+.sidebar .navlabel { color: #acbeda; font-size: .78rem; }
+.sidebar .course { border-color: #3b4d74; background: #233454; }
+.sidebar .course small, .sidebar .guide p { color: #c4d1eb; }
+.sidebar .courseicon, .sidebar .guideicon { background: #40517d; color: #ffda84; }
+.sidebar nav button { color: #d8e2f9; }
+.sidebar nav button:hover { background: #2a3e67; }
+.sidebar nav button.chosen { background: #31476f; color: white; border: 1px solid #506896; }
+.sidebar nav button.chosen svg { color: var(--quest-amber); }
+.sidebar .guide { border-color: #3b507d; background: #233657; }
+.sidebar .guide button { color: #ffda84; }
+.topbar { background: #fdfdff; border-color: var(--quest-line); }
+.avatar { color: var(--quest-blue); background: #e4ecff; }
+.content { padding-top: clamp(24px, 3.6vw, 48px); }
+
+/* The map illustration has a single orbit as its visual anchor. */
+.hero, .entryscene {
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--quest-navy);
+}
+.hero { min-height: clamp(275px, 26vw, 365px); border-radius: 20px; box-shadow: none; }
+.hero::before, .entryscene::before {
+  position: absolute; z-index: -1; content: "";
+  width: clamp(230px, 42vw, 590px); aspect-ratio: 1;
+  background: repeating-radial-gradient(circle, #ffffff12 0 1px, transparent 1px 38px),
+    radial-gradient(circle, #3f59a1, #25365e 58%, transparent 72%);
+  border-radius: 50%; mask-image: none;
+}
+.hero::before { inset: 50% -3% auto auto; transform: translateY(-50%); }
+.herocopy { padding-left: clamp(24px, 4%, 54px); }
+.herotag { background: #ffdc86; color: #35294a; border-color: transparent; }
+.hero h2 { color: #fff; font-weight: 850; letter-spacing: -.04em; }
+.hero p { color: #dce7ff; }
+.herobutton { color: #261f3d; background: var(--quest-amber); box-shadow: 0 2px 0 #b77c31; }
+.herobutton svg { fill: #3c3155; }
+.herobutton:hover { background: #ffe2a0; }
+.heroart { right: 2%; width: 47%; }
+.progressband { border-color: var(--quest-line); border-radius: 12px; }
+.progressicon, .emptyicon, .winicon { color: var(--quest-blue); background: #e4ecff; }
+.meter { background: #e3eafa; }
+.meter i { background: var(--quest-blue); }
+.path-stop:not(:last-child)::after { border-color: #aebfdf; }
+.path-pin { background: #e4eafb; color: #536381; border-color: var(--quest-paper); }
+.path-stop.ready .path-pin, .path-stop.started .path-pin { background: var(--quest-amber); color: var(--quest-ink); }
+.path-stop.ready .path-mission, .path-stop.started .path-mission { background: #fff8e5; border-color: #e7c985; }
+.path-stop.locked .path-mission { background: #f8fafd; border-color: var(--quest-line); }
+.path-stop.locked button { opacity: 1; color: #58657c; background: #edf1f7; }
+.path-stop.passed .path-mission { border-color: #cce0d9; }
+
+/* The access form and artwork share one doorway across device sizes. */
+.entry { background: #eaf0fb; padding: clamp(16px, 4vw, 54px); }
+.entry > header { max-width: 1110px; padding: 0 0 20px; border-bottom: 1px solid #cdd8ec; }
+.entry .brand b { color: var(--quest-blue); }
+.entrylayout { gap: 0; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); margin: clamp(20px, 5vh, 58px) auto 0; align-items: stretch; }
+.entrylayout .loginpanel { border: 1px solid #d4ddeb; border-radius: 22px 0 0 22px; padding: clamp(24px, 4vw, 52px); align-content: center; }
+.entrylayout h1 { max-width: 14ch; }
+.entrylayout .loginforms > .chips { gap: 6px; margin: 22px 0 0; }
+.entrylayout .chip { min-height: 38px; padding: 6px 10px; }
+.entrylayout .loginforms form { margin: 18px 0 14px; padding: 0; border: 0; }
+.entrylayout .loginpanel details { border-top: 1px solid var(--quest-line); margin-top: 20px; padding-top: 14px; }
+.entryscene { position: relative; aspect-ratio: auto; min-height: 420px; border-radius: 0 22px 22px 0; }
+.entryscene::before { left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.entryscene img { width: 94%; align-self: center; }
+.remembered { background: #eaf0fc; border-color: #d2ddf0; }
+.remembered strong { overflow-wrap: anywhere; }
+
+/* Live ranking keeps its positions aligned as results come in. */
+.dashboard-greeting {
+  padding: clamp(22px, 4vw, 45px);
+  margin-bottom: 22px; border-radius: 18px;
+  color: white; background: var(--quest-night);
+}
+.dashboard-greeting .pagehead { margin: 0; }
+.dashboard-greeting .pagehead p { color: #dce7ff; max-width: 55ch; }
+.dashboard-greeting .purple { color: var(--quest-ink); background: var(--quest-amber); box-shadow: none; margin-top: 16px; }
+.dashboard-greeting .purple:hover { background: #ffe2a0; }
+.ranktable { gap: 0; border-top: 1px solid var(--quest-line); }
+.rankrow { background: white; border-radius: 0; border-bottom: 1px solid var(--quest-line); padding: 13px 4px; font-variant-numeric: tabular-nums; }
+.rankrow strong { color: var(--quest-blue); }
+.rankrow:first-child strong { background: #ffe9b6; color: #453619; border-radius: 8px; padding: 4px 6px; justify-self: start; }
+
+@media (max-width: 850px) {
+  .entrylayout { grid-template-columns: minmax(0, 570px); }
+  .entryscene { display: none; }
+  .entrylayout .loginpanel { border-radius: 20px; }
+}
+@media (max-width: 620px) {
+  .hero::before { right: -24%; }
+  .herocopy { padding-left: 20px; }
+  .heroart { right: -3%; width: 46%; }
+  .entrylayout .loginpanel { padding: 22px 17px; }
+}
