@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="public/brand.svg" alt="AI EDU QUEST логотипі" width="144" />
+  <img src="assets/logo.png" alt="AI EDU QUEST логотипі" width="720" />
   <h1>AI EDU QUEST</h1>
   <p><strong>Білімді ойын арқылы меңгер. Жасанды интеллектпен дамы.</strong></p>
   <p>AI · EDUCATION · GAMIFICATION · ANALYTICS</p>
@@ -221,8 +221,8 @@ npm run dev
 ```text
 AI-EDU-QUEST/
 ├── README.md
-└── public/
-    └── brand.svg
+└── assets/
+    └── logo.png
 ```
 
 Бұл тек құжаттама жинағының құрылымы; қолданбаның нақты бастапқы код құрылымы берілмеген.
